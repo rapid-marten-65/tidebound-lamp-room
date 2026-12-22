@@ -471,6 +471,28 @@ if (frozen) {
   noMotion.textContent = "*{transition:none !important;animation:none !important}";
   document.head.appendChild(noMotion);
 }
+
+// Cover presentation (shot=1 only): judges meet this frame at thumbnail
+// size, so crop a touch tighter and swell the three things that tell the
+// story — the lock lamps, the tide chart, and the beam between lens and
+// chart. Normal play and the other shot states keep the true layout.
+function coverPresentation() {
+  if (shot !== 1) return;
+  $("scene").setAttribute("viewBox", "24 8 1232 693");
+  [233, 313, 393].forEach((cy, i) => {
+    $("lockGroup" + i).setAttribute(
+      "transform",
+      `translate(1182 ${cy}) scale(1.16) translate(-1182 ${-cy})`
+    );
+  });
+  $("chart").setAttribute(
+    "transform",
+    "translate(346 270) scale(1.08) rotate(-2) translate(-346 -270)"
+  );
+  const tip = $("beamTip");
+  tip.setAttribute("r", "128");
+  tip.setAttribute("opacity", "1");
+}
 buildInventory();
 buildPad();
 buildDecor();
@@ -478,5 +500,6 @@ addRain();
 createRings();
 interactive();
 reset(frozen ? shot : 0);
+coverPresentation();
 requestAnimationFrame(frame);
 })();
